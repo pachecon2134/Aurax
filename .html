@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>AURAX | Performance Lab — Equipamiento Élite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --red:#e11d1d;--red-dark:#aa0f0f;--red-glow:rgba(225,29,29,0.35);
+      --black:#010101;--black-soft:#0c0c0c;--card-bg:#111;
+      --white:#ffffff;--gray:#8a8a8a;
+      --gold:#c9a84c;--gold-light:#e8c96a;
+      --green:#22cc44;--blue-ice:#7ec8f5;
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:#080808;}
+    ::-webkit-scrollbar-thumb{background:var(--red);border-radius:99px;}
+
+    /* ── SELECTION COLOR ── */
+    ::selection{background:var(--red);color:#fff;}
+
+    /* ── NAV ── */
+    nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:rgba(1,1,1,0.97);backdrop-filter:blur(14px);border-bottom:1px solid #1a1a1a;position:sticky;top:0;z-index:1100;}
+    nav::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:2px;background:linear-gradient(to right,var(--red) 0%,#ff6b6b 40%,var(--red) 100%);background-size:200% auto;animation:navShine 4s linear infinite;}
+    @keyframes navShine{0%{background-position:0% center;}100%{background-position:200% center;}}
+    .logo{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:5px;cursor:default;}
+    .logo span{color:var(--red);}
+    .nav-links{display:flex;gap:28px;align-items:center;}
+    .nav-links a{color:#999;text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;transition:.2s;position:relative;padding-bottom:2px;}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--red);transition:.25s;}
+    .nav-links a:hover{color:#fff;}
+    .nav-links a:hover::after{width:100%;}
+    .cart-btn{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;background:#111;padding:9px 22px;border:1px solid #252525;border-radius:40px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:8px;color:var(--white);}
+    .cart-btn:hover{background:var(--red);border-color:var(--red);box-shadow:0 0 20px rgba(225,29,29,.3);}
+    .cart-btn .cart-badge{background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'DM Sans',sans-serif;font-weight:700;}
+
+    /* ── HERO CINEMATIC ── */
+    .hero{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
+    .hero-bg{position:absolute;inset:0;z-index:0;}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+    .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(1,1,1,0.88) 0%,rgba(1,1,1,0.5) 50%,rgba(1,1,1,0.15) 100%),linear-gradient(to top,rgba(1,1,1,0.95) 0%,transparent 55%);}
+    .hero-content{position:relative;z-index:2;padding:0 5% 5rem;max-width:900px;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:1.8rem;}
+    .eyebrow-line{width:36px;height:2px;background:var(--red);}
+    .eyebrow-text{font-size:.7rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--red);}
+    .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(5.5rem,13vw,13rem);line-height:.85;letter-spacing:-1px;margin-bottom:2rem;}
+    .hero-title .word-white{color:#fff;display:block;}
+    .hero-title .word-red{color:var(--red);display:block;}
+    .hero-title .word-outline{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,0.18);display:block;}
+    .hero-sub{font-size:1rem;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;max-width:460px;line-height:1.6;margin-bottom:3rem;}
+    .hero-actions{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin-bottom:3.5rem;}
+    .btn-red{background:var(--red);color:#fff;border:none;padding:1.1rem 3rem;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;cursor:pointer;transition:.2s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
+    .btn-red:hover{background:#ff2424;transform:translateY(-3px);box-shadow:0 12px 30px rgba(225,29,29,.45);}
+    .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.25);padding:1.1rem 2.4rem;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;cursor:pointer;transition:.2s;}
+    .btn-ghost:hover{border-color:var(--red);color:var(--red);}
+    /* Floating shoe */
+    .hero-shoe-float{position:absolute;right:3%;bottom:8%;z-index:3;pointer-events:none;}
+    .hero-shoe-anim{animation:floatShoe 4s ease-in-out infinite;filter:drop-shadow(0 30px 80px rgba(225,29,29,.5)) drop-shadow(0 0 40px rgba(225,29,29,.2));}
+    @keyframes floatShoe{0%,100%{transform:translateY(0) rotate(-10deg);}50%{transform:translateY(-24px) rotate(-10deg);}}
+    .hero-shoe-img{width:520px;max-width:42vw;height:auto;object-fit:contain;}
+    /* Category pills inside hero */
+    .hero-cats{display:flex;gap:12px;flex-wrap:wrap;}
+    .hero-cat-btn{background:rgba(255,255,255,0.06);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.75);padding:.6rem 1.6rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;cursor:pointer;border-radius:2px;transition:.2s;}
+    .hero-cat-btn:hover,.hero-cat-btn.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 20px rgba(225,29,29,.4);}
+    /* Hero stats bottom right */
+    .hero-stats{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:1.5rem;text-align:right;}
+    .h-stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:#fff;line-height:1;}
+    .h-stat-label{font-size:.6rem;color:rgba(255,255,255,0.35);letter-spacing:2px;text-transform:uppercase;}
+    .h-stat-divider{width:30px;height:1px;background:var(--red);margin-left:auto;}
+    /* Athlete credit tag */
+    .athlete-tag{position:absolute;bottom:2rem;right:5%;z-index:4;display:flex;align-items:center;gap:8px;opacity:.45;}
+    .athlete-tag span{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:#fff;}
+    /* Scroll cue */
+    .scroll-cue{position:absolute;left:5%;bottom:2.5rem;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.4;}
+    .scroll-cue span{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;writing-mode:vertical-rl;}
+    .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--red),transparent);animation:scrollAnim 1.8s ease-in-out infinite;}
+    @keyframes scrollAnim{0%,100%{transform:scaleY(1);opacity:.4;}50%{transform:scaleY(1.3);opacity:.9;}}
+
+    /* ── ATHLETE GALLERY ── */
+    .athlete-gallery{background:#050505;padding:80px 5% 60px;}
+    .ag-header{display:flex;align-items:center;gap:18px;margin-bottom:40px;justify-content:center;}
+    .ag-line{flex:1;height:1px;background:linear-gradient(to right,transparent,#2a2a2a);}
+    .ag-line:last-child{background:linear-gradient(to left,transparent,#2a2a2a);}
+    .ag-label{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:6px;color:var(--red);white-space:nowrap;}
+    .ag-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:3px;height:680px;}
+    .ag-col{display:flex;flex-direction:column;gap:3px;}
+    .ag-card{position:relative;overflow:hidden;cursor:pointer;flex:1;}
+    .ag-large{flex:none;}
+    .ag-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:brightness(.75);}
+    .ag-card:hover img{transform:scale(1.06);filter:brightness(.55);}
+    .ag-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 50%);opacity:0;transition:.3s;}
+    .ag-card:hover .ag-overlay{opacity:1;}
+    .ag-tag{font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:.4rem;}
+    .ag-quote{font-size:.85rem;color:#fff;font-style:italic;line-height:1.5;}
+    /* horizontal strip */
+    .ag-strip{margin-top:3px;overflow:hidden;}
+    .ag-strip-inner{display:flex;gap:3px;}
+    .ag-strip-card{position:relative;flex:1;height:160px;overflow:hidden;cursor:pointer;}
+    .ag-strip-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:.4s;}
+    .ag-strip-card:hover img{filter:brightness(.35);transform:scale(1.08);}
+    .ag-strip-card span{position:absolute;bottom:.7rem;left:50%;transform:translateX(-50%);font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:3px;color:#fff;white-space:nowrap;}
+
+    /* ── SEASONS SLIDER ── */
+    .seasons-section{display:flex;flex-direction:column;}
+    .season-block{position:relative;height:80vh;min-height:540px;display:flex;align-items:center;overflow:hidden;}
+
+    /* Slider track — stack images absolutely */
+    .season-bg{position:absolute;inset:0;z-index:0;}
+    .season-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s cubic-bezier(.4,0,.2,1),transform 8s ease;}
+    .season-slide.active{opacity:1;}
+    .season-slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.42);transform:scale(1.04);animation:slowZoom 8s ease forwards;}
+    .season-slide.active img{animation:slowZoom 8s ease forwards;}
+    @keyframes slowZoom{0%{transform:scale(1.06);}100%{transform:scale(1.0);}}
+
+    /* Color overlays per season */
+    .season-block.season-summer .season-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,110,0,.13) 0%,transparent 55%),linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 50%);z-index:1;pointer-events:none;}
+    .season-block.season-winter .season-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(80,160,255,.1) 0%,transparent 55%),linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 50%);z-index:1;pointer-events:none;}
+
+    /* Dot indicators */
+    .season-dots{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px;}
+    .s-dot{width:20px;height:2px;background:rgba(255,255,255,.2);cursor:pointer;transition:.3s;border:none;padding:0;}
+    .s-dot.active{background:var(--red);width:36px;}
+    .season-block.season-winter .s-dot.active{background:var(--blue-ice);}
+
+    /* Progress bar */
+    .season-progress{position:absolute;bottom:0;left:0;height:2px;background:var(--red);z-index:6;width:0%;transition:width linear;}
+    .season-block.season-winter .season-progress{background:var(--blue-ice);}
+
+    /* Slide counter */
+    .season-counter{position:absolute;top:2rem;right:5%;z-index:5;font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:3px;color:rgba(255,255,255,.3);}
+    .season-counter span{color:rgba(255,255,255,.7);}
+
+    /* Arrows */
+    .season-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.5);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;font-size:.9rem;transition:.2s;}
+    .season-arrow:hover{background:var(--red);border-color:var(--red);color:#fff;}
+    .season-arrow.prev{left:2%;}
+    .season-arrow.next{right:2%;}
+
+    .season-content{position:relative;z-index:3;padding:0 5%;max-width:560px;}
+    .season-content-right{margin-left:auto;text-align:right;}
+    .season-badge{font-size:.62rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--red);border:1px solid var(--red);display:inline-flex;align-items:center;gap:8px;padding:5px 14px;margin-bottom:1.4rem;}
+    .season-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9vw,9rem);line-height:.85;letter-spacing:2px;margin-bottom:1.5rem;color:#fff;}
+    .season-title span{color:var(--red);display:block;}
+    .season-slide-label{font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:2.5rem;transition:.4s;}
+    .season-desc{color:rgba(255,255,255,.55);font-size:.95rem;line-height:1.75;margin-bottom:2rem;max-width:400px;}
+    .season-btn{background:transparent;border:1px solid var(--red);color:var(--red);padding:.9rem 2.4rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;cursor:pointer;transition:.25s;}
+    .season-btn:hover{background:var(--red);color:#fff;box-shadow:0 0 30px rgba(225,29,29,.3);}
+    .season-shoe{position:absolute;right:5%;bottom:5%;z-index:3;}
+    .season-shoe-left{right:auto;left:5%;}
+    .season-shoe-img{width:380px;max-width:35vw;object-fit:contain;filter:drop-shadow(0 20px 60px rgba(0,0,0,.7));}
+    .season-shoe-float{animation:floatShoe2 5s ease-in-out infinite;}
+    @keyframes floatShoe2{0%,100%{transform:translateY(0) rotate(-8deg);}50%{transform:translateY(-18px) rotate(-8deg);}}
+
+    /* ── FEATURED CATEGORIES ── */
+    .featured-cats{padding:70px 5%;background:#080808;}
+    .fc-title{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:2px;margin-bottom:2rem;text-align:center;}
+    .fc-title span{color:var(--red);}
+    .fc-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3px;height:420px;}
+    .fc-card{position:relative;overflow:hidden;cursor:pointer;}
+    .fc-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.55);transition:.5s ease;}
+    .fc-card:hover img{filter:brightness(.3);transform:scale(1.05);}
+    .fc-info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 55%);}
+    .fc-tag{font-size:1.5rem;margin-bottom:.3rem;}
+    .fc-info h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;color:#fff;margin-bottom:3px;}
+    .fc-info p{font-size:.72rem;color:var(--red);letter-spacing:2px;text-transform:uppercase;}
+    .fc-card:hover .fc-info h3{color:var(--red);}
+
+    /* ── TICKER ── */
+    .ticker{background:var(--red);padding:.7rem 0;overflow:hidden;white-space:nowrap;}
+    .ticker-inner{display:inline-block;animation:tick 24s linear infinite;font-size:.72rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;}
+    @keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+    /* ── SUPPORT BAR ── */
+    .support-bar{display:grid;grid-template-columns:repeat(4,1fr);background:#060606;padding:16px 5%;border-top:1px solid #111;border-bottom:1px solid #111;text-align:center;font-size:.75rem;font-weight:500;}
+    .support-item{display:flex;align-items:center;justify-content:center;gap:8px;}
+    .support-item i{color:var(--red);font-size:.9rem;}
+    .support-item span{color:#aaa;letter-spacing:.5px;}
+
+    /* ── LIVE STATS STRIP ── */
+    .live-strip{background:#0c0c0c;border-bottom:1px solid #1c1c1c;padding:12px 5%;display:flex;align-items:center;justify-content:center;gap:3rem;font-size:.78rem;}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:#22cc44;display:inline-block;animation:pulse 1.5s infinite;margin-right:6px;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+    .live-stat{display:flex;align-items:center;gap:6px;color:#888;}
+    .live-stat strong{color:var(--white);}
+    .live-visitors{display:flex;align-items:center;gap:6px;color:#888;}
+    .live-visitors strong{color:#22cc44;}
+
+    /* ── FILTERS ── */
+    .filter-section{padding:18px 5%;display:flex;justify-content:center;gap:10px;background:#060606;position:sticky;top:72px;z-index:1000;flex-wrap:wrap;border-bottom:1px solid #111;}
+    .filter-btn{background:#0e0e0e;border:1px solid #1e1e1e;color:#888;padding:8px 24px;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;border-radius:40px;transition:.22s;display:flex;align-items:center;gap:7px;}
+    .filter-btn.active,.filter-btn:hover{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 20px rgba(225,29,29,.3);}
+
+    /* ── SHOP GRID ── */
+    .shop-section{padding:50px 5%;background:#030303;}
+    .shop-section-title{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:3px;margin-bottom:.4rem;display:flex;align-items:center;gap:12px;}
+    .shop-section-title span{color:var(--red);}
+    .shop-section-subtitle{font-size:.72rem;color:#444;letter-spacing:3px;text-transform:uppercase;margin-bottom:2.2rem;}
+    .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;}
+
+    /* ── CARD ── */
+    .card{background:var(--card-bg);border:1px solid #1c1c1c;border-radius:16px;overflow:hidden;transition:.3s ease;position:relative;}
+    .card:hover{transform:translateY(-10px);border-color:#2a2a2a;box-shadow:0 28px 50px -12px rgba(0,0,0,.9),0 0 0 1px var(--red),0 0 40px -10px rgba(225,29,29,.25);}
+    .card-badge{position:absolute;top:14px;left:14px;z-index:2;font-size:.6rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:4px 10px;}
+    .badge-new{background:var(--red);color:#fff;}
+    .badge-hot{background:#fff;color:#000;}
+    .badge-sale{background:var(--green);color:#000;}
+    /* Wishlist icon */
+    .card-wish{position:absolute;top:14px;right:14px;z-index:2;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;cursor:pointer;color:#444;font-size:.85rem;transition:.2s;}
+    .card-wish:hover{color:var(--red);border-color:var(--red);}
+    .card-img{height:260px;display:flex;align-items:center;justify-content:center;background:#0e0e0e;overflow:hidden;padding:0;position:relative;}
+    .card-img img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.2,.9,.4,1.1);}
+    .card:hover .card-img img{transform:scale(1.12);}
+    .card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 55%);pointer-events:none;}
+    .card-info{padding:18px 16px 20px;}
+    .card-cat{font-size:.6rem;color:var(--red);letter-spacing:3px;text-transform:uppercase;margin-bottom:5px;font-weight:600;}
+    .card-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:1px;margin-bottom:6px;line-height:1;}
+    /* Color dots for variants */
+    .card-colors{display:flex;gap:5px;margin-bottom:12px;}
+    .color-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.15);cursor:pointer;transition:.15s;}
+    .color-dot:hover{transform:scale(1.3);}
+    .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-left:10px;border-left:2px solid var(--red);}
+    .price{color:#fff;font-weight:700;font-size:1.45rem;}
+    .price-old{color:#333;font-size:.82rem;text-decoration:line-through;}
+    .size-selector{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+    .size-btn{min-width:38px;height:36px;border-radius:8px;border:1px solid #252525;background:#161616;color:#bbb;font-weight:600;font-size:.78rem;cursor:pointer;display:grid;place-items:center;transition:.15s;padding:0 6px;}
+    .size-btn.active,.size-btn:hover{border-color:var(--red);background:var(--red);color:#fff;}
+    .size-btn.out{color:#2a2a2a;border-color:#181818;cursor:not-allowed;text-decoration:line-through;}
+    .buy-btn{background:#fff;color:#000;border:none;padding:13px;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:2.5px;cursor:pointer;width:100%;border-radius:50px;transition:.25s;font-weight:400;}
+    .buy-btn:hover{background:var(--red);color:#fff;box-shadow:0 8px 24px rgba(225,29,29,.35);}
+
+    /* ── CART MODAL ── */
+    .cart-modal{display:none;position:fixed;top:0;right:0;width:400px;height:100%;background:#090909;border-left:2px solid var(--red);z-index:2000;box-shadow:-10px 0 40px rgba(0,0,0,.9);flex-direction:column;}
+    .cart-modal.show{display:flex;}
+    .cart-header{padding:20px 22px;border-bottom:1px solid #1e1e1e;display:flex;justify-content:space-between;align-items:center;}
+    .cart-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;}
+    .close-cart{background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1;}
+    .close-cart:hover{color:var(--red);}
+    .cart-items-list{flex:1;overflow-y:auto;padding:18px 22px;}
+    .empty-cart{text-align:center;color:#555;padding:50px 20px;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;}
+    .cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #1a1a1a;align-items:flex-start;}
+    .ci-thumb{width:58px;height:58px;background:#0e0e0e;border-radius:10px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+    .ci-thumb img{width:100%;height:100%;object-fit:cover;}
+    .ci-info{flex:1;}
+    .ci-name{font-size:.88rem;font-weight:600;margin-bottom:3px;}
+    .ci-meta{font-size:.72rem;color:#666;}
+    .ci-price{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;color:var(--red);}
+    .ci-qty{display:flex;align-items:center;gap:8px;margin-top:6px;}
+    .qty-btn{background:#1c1c1c;color:#fff;border:1px solid #2a2a2a;width:24px;height:24px;cursor:pointer;font-size:.9rem;border-radius:6px;display:grid;place-items:center;transition:.15s;}
+    .qty-btn:hover{border-color:var(--red);color:var(--red);}
+    .qty-num{font-size:.85rem;min-width:20px;text-align:center;}
+    .remove-item{background:none;border:none;color:#444;cursor:pointer;font-size:.85rem;padding:2px 6px;margin-left:auto;}
+    .remove-item:hover{color:var(--red);}
+    .cart-footer{padding:18px 22px;border-top:1px solid #1e1e1e;}
+    .cart-totals{margin-bottom:16px;}
+    .cart-row{display:flex;justify-content:space-between;font-size:.82rem;color:#666;margin-bottom:6px;}
+    .cart-row.total-row{color:#fff;font-size:.95rem;font-weight:600;margin-top:8px;padding-top:8px;border-top:1px solid #222;}
+    .cart-row.total-row .cart-total-num{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--red);}
+    .checkout-btn{width:100%;padding:14px;background:var(--red);border:none;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;cursor:pointer;border-radius:40px;transition:.2s;}
+    .checkout-btn:hover{background:#ff2424;}
+    .clear-cart-btn{width:100%;padding:8px;background:transparent;border:1px solid #2a2a2a;color:#555;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:40px;margin-top:8px;transition:.2s;}
+    .clear-cart-btn:hover{border-color:var(--red);color:var(--red);}
+
+    /* ── TECH / HELP ── */
+    .tech-section{background:linear-gradient(95deg,#080808 0%,#111 100%);padding:50px 5%;border-top:1px solid #1e1e1e;}
+    .section-title-center{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;text-align:center;margin-bottom:2.5rem;letter-spacing:2px;}
+    .section-title-center span{color:var(--red);}
+    .help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1200px;margin:0 auto;}
+    .tech-card{background:#111;border-radius:24px;padding:28px 20px;text-align:center;border:1px solid #222;transition:.2s;}
+    .tech-card:hover{border-color:var(--red);transform:translateY(-4px);}
+    .tech-card i{font-size:2.2rem;color:var(--red);margin-bottom:16px;}
+    .tech-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:1px;margin-bottom:10px;}
+    .tech-card p{color:#777;font-size:.82rem;line-height:1.6;margin-bottom:18px;}
+    .tech-btn{background:transparent;border:1px solid var(--red);color:#fff;padding:7px 22px;border-radius:40px;cursor:pointer;font-size:.78rem;font-weight:600;letter-spacing:1px;transition:.2s;}
+    .tech-btn:hover{background:var(--red);}
+
+    /* ── FAQ ── */
+    .faq-section{background:#060606;padding:60px 5%;}
+    .faq-grid{max-width:900px;margin:0 auto;display:grid;gap:14px;}
+    .faq-item{background:#0f0f0f;border-radius:16px;border-left:4px solid var(--red);overflow:hidden;}
+    .faq-q{padding:18px 24px;font-weight:600;font-size:.92rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+    .faq-q:hover{color:var(--red);}
+    .faq-a{padding:0 24px 16px;color:#888;font-size:.83rem;line-height:1.65;display:none;}
+    .faq-item.open .faq-a{display:block;}
+    .faq-icon{color:var(--red);transition:.2s;}
+    .faq-item.open .faq-icon{transform:rotate(45deg);}
+
+    /* ── SUPPORT FORM ── */
+    .support-section{background:#060606;padding:60px 5%;border-top:1px solid #181818;}
+    .support-container{max-width:820px;margin:0 auto;background:#0d0d0d;border-radius:28px;padding:40px;border:1px solid #252525;}
+    .support-container h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;margin-bottom:8px;display:flex;align-items:center;gap:12px;}
+    .support-container>p{color:#777;margin-bottom:28px;font-size:.85rem;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .form-full{grid-column:1/-1;}
+    .form-input{background:#060606;border:1px solid #2a2a2a;color:#fff;padding:13px 16px;border-radius:14px;width:100%;font-family:'DM Sans',sans-serif;font-size:.85rem;transition:.2s;}
+    .form-input:focus{outline:none;border-color:var(--red);}
+    .form-select{background:#060606;border:1px solid #2a2a2a;color:#fff;padding:13px 16px;border-radius:14px;width:100%;font-family:'DM Sans',sans-serif;font-size:.85rem;}
+    .form-select option{background:#0c0c0c;}
+    .submit-btn{background:var(--red);border:none;padding:13px;width:100%;border-radius:40px;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:2px;cursor:pointer;margin-top:6px;transition:.2s;}
+    .submit-btn:hover{background:#ff2424;}
+
+    /* ── REVIEWS ── */
+    .reviews-section{padding:70px 5%;background:#050505;border-top:1px solid #111;}
+    .rating-overview{display:flex;gap:3rem;align-items:center;margin-bottom:2.5rem;padding:1.8rem 2rem;background:#0a0a0a;border-left:3px solid var(--red);max-width:800px;}
+    .big-num{font-family:'Bebas Neue',sans-serif;font-size:6rem;color:var(--white);line-height:1;}
+    .rating-right{flex:1;}
+    .stars-row{color:var(--gold);font-size:1.3rem;letter-spacing:3px;margin-bottom:5px;}
+    .rating-count{font-size:.72rem;color:#555;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+    .bar-rows{}
+    .bar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+    .bar-lbl{font-size:.68rem;color:#555;width:26px;text-align:right;}
+    .bar-track{flex:1;height:3px;background:#181818;border-radius:2px;}
+    .bar-fill{height:100%;background:linear-gradient(to right,var(--gold),var(--gold-light));border-radius:2px;}
+    .bar-pct{font-size:.68rem;color:#444;width:30px;}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-bottom:2.5rem;background:#111;}
+    .review-card{background:#0a0a0a;padding:1.6rem;border-left:2px solid transparent;transition:.2s;}
+    .review-card:hover{border-left-color:var(--red);background:#0f0f0f;}
+    .review-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem;}
+    .rev-name{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:2px;}
+    .rev-meta{font-size:.66rem;color:#444;letter-spacing:1px;}
+    .rev-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;}
+    .rev-product{font-size:.62rem;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem;font-weight:600;}
+    .rev-text{font-size:.82rem;color:#888;line-height:1.65;}
+    .rev-verified{display:flex;align-items:center;gap:5px;margin-top:.8rem;font-size:.62rem;color:#333;letter-spacing:1px;text-transform:uppercase;}
+    .v-dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+    .write-box{background:#0d0d0d;padding:2rem;border:1px solid #1a1a1a;border-radius:12px;}
+    .write-box h4{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;margin-bottom:1.2rem;color:#fff;}
+    .star-picker{display:flex;gap:8px;margin-bottom:1rem;}
+    .sp{font-size:1.5rem;cursor:pointer;color:#222;transition:.15s;user-select:none;}
+    .sp.lit{color:var(--gold);}
+    .rev-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+    .rev-form-full{grid-column:1/-1;}
+    .pub-btn{background:var(--red);border:none;padding:12px 2rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;color:#fff;cursor:pointer;transition:.2s;border-radius:40px;}
+    .pub-btn:hover{background:#ff2424;box-shadow:0 8px 20px rgba(225,29,29,.4);}
+    .rev-success{font-size:.78rem;color:var(--green);margin-top:.5rem;display:none;}
+
+    /* ── STATS ── */
+    .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);background:#050505;border-top:1px solid #111;border-bottom:1px solid #111;}
+    .stat-item{padding:2.5rem 1.5rem;border-right:1px solid #111;text-align:center;transition:.2s;}
+    .stat-item:hover{background:#080808;}
+    .stat-item:last-child{border-right:none;}
+    .stat-num{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;color:var(--red);line-height:1;margin-bottom:6px;}
+    .stat-lbl{font-size:.65rem;color:#444;letter-spacing:3px;text-transform:uppercase;}
+
+    /* ── FOOTER ── */
+    footer{background:#000;padding:50px 5% 24px;border-top:1px solid #111;}
+    .footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem;}
+    .f-logo{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:5px;margin-bottom:.6rem;}
+    .f-logo span{color:var(--red);}
+    .f-desc{color:#444;font-size:.78rem;line-height:1.75;max-width:220px;margin-bottom:1.2rem;}
+    .f-social{display:flex;gap:10px;}
+    .f-soc-btn{width:34px;height:34px;border-radius:50%;border:1px solid #1e1e1e;display:grid;place-items:center;color:#444;font-size:.8rem;cursor:pointer;transition:.2s;}
+    .f-soc-btn:hover{border-color:var(--red);color:var(--red);}
+    .f-newsletter{margin-top:1.2rem;}
+    .f-newsletter p{font-size:.65rem;color:#333;letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem;}
+    .f-newsletter-row{display:flex;gap:0;}
+    .f-newsletter input{background:#0a0a0a;border:1px solid #1a1a1a;border-right:none;color:#fff;padding:9px 12px;font-size:.78rem;border-radius:20px 0 0 20px;flex:1;outline:none;}
+    .f-newsletter input:focus{border-color:var(--red);}
+    .f-newsletter button{background:var(--red);border:none;color:#fff;padding:9px 16px;font-size:.72rem;font-weight:700;letter-spacing:1px;border-radius:0 20px 20px 0;cursor:pointer;transition:.2s;}
+    .f-newsletter button:hover{background:#ff2424;}
+    .f-col h4{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#555;margin-bottom:1rem;font-weight:600;}
+    .f-col ul{list-style:none;}
+    .f-col li{margin-bottom:.6rem;}
+    .f-col a{color:#333;text-decoration:none;font-size:.78rem;transition:.2s;letter-spacing:.3px;}
+    .f-col a:hover{color:var(--red);padding-left:4px;}
+    .footer-bottom{border-top:1px solid #0e0e0e;padding-top:1.4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+    .footer-copy{color:#2a2a2a;font-size:.68rem;letter-spacing:1.5px;}
+    .footer-pay{display:flex;gap:8px;align-items:center;}
+    .pay-tag{font-size:.6rem;background:#111;border:1px solid #1a1a1a;color:#333;padding:3px 8px;border-radius:4px;letter-spacing:1px;}
+
+    /* ── COMMUNITY GALLERY — UGC ── */
+    .ugc-section{background:#000;padding:90px 5%;border-top:1px solid #0e0e0e;}
+    .ugc-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;gap:2rem;}
+    .ugc-header-left{}
+    .ugc-kicker{font-size:.62rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:.8rem;display:flex;align-items:center;gap:10px;}
+    .ugc-kicker::before{content:'';width:24px;height:1px;background:var(--red);}
+    .ugc-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,6rem);line-height:.88;letter-spacing:1px;color:#fff;}
+    .ugc-title span{color:var(--red);}
+    .ugc-sub{color:#333;font-size:.82rem;line-height:1.7;max-width:340px;margin-top:.8rem;}
+    .ugc-header-right{display:flex;flex-direction:column;align-items:flex-end;gap:1rem;flex-shrink:0;}
+    .ugc-insta-handle{display:flex;align-items:center;gap:8px;color:#555;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;}
+    .ugc-insta-handle i{color:var(--red);font-size:1rem;}
+    /* masonry-style grid */
+    .ugc-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:200px 200px;gap:3px;margin-bottom:3rem;}
+    .ugc-cell{position:relative;overflow:hidden;cursor:pointer;background:#0a0a0a;}
+    .ugc-cell:nth-child(1){grid-column:1/3;grid-row:1/3;}
+    .ugc-cell:nth-child(2){grid-column:3/4;grid-row:1/2;}
+    .ugc-cell:nth-child(3){grid-column:4/6;grid-row:1/2;}
+    .ugc-cell:nth-child(4){grid-column:3/5;grid-row:2/3;}
+    .ugc-cell:nth-child(5){grid-column:5/6;grid-row:2/3;}
+    .ugc-cell img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(.8);transition:.5s ease;}
+    .ugc-cell:hover img{filter:brightness(.35) saturate(1.1);transform:scale(1.06);}
+    .ugc-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;opacity:0;transition:.3s;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 50%);}
+    .ugc-cell:hover .ugc-overlay{opacity:1;}
+    .ugc-user{font-size:.72rem;font-weight:700;color:#fff;letter-spacing:1.5px;}
+    .ugc-tag{font-size:.62rem;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+    /* Aparecer button CTA */
+    .ugc-cta{display:flex;align-items:center;justify-content:space-between;padding:2rem 2.4rem;border:1px solid #141414;background:#050505;}
+    .ugc-cta-text{}
+    .ugc-cta-text h4{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;color:#fff;margin-bottom:4px;}
+    .ugc-cta-text p{font-size:.75rem;color:#444;letter-spacing:1px;}
+    .ugc-cta-text p span{color:var(--red);}
+    .ugc-appear-btn{display:flex;align-items:center;gap:12px;background:transparent;border:1px solid var(--red);color:var(--red);padding:1rem 2.2rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;cursor:pointer;transition:.25s;white-space:nowrap;}
+    .ugc-appear-btn:hover{background:var(--red);color:#fff;box-shadow:0 0 30px rgba(225,29,29,.3);}
+    .ugc-appear-btn i{font-size:.9rem;}
+
+    /* ── EXCLUSIVE CLUB ── */
+    .club-section{position:relative;background:#000;overflow:hidden;border-top:1px solid #0e0e0e;}
+    .club-inner{display:grid;grid-template-columns:1fr 1fr;min-height:340px;}
+    /* left — dark textured side */
+    .club-left{position:relative;background:#050505;padding:4rem 5%;display:flex;flex-direction:column;justify-content:center;border-right:1px solid #0e0e0e;}
+    .club-left::before{content:'AURAX';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:12rem;color:rgba(255,255,255,.018);bottom:-2rem;left:-1rem;letter-spacing:-5px;pointer-events:none;user-select:none;line-height:1;}
+    .club-kicker{font-size:.6rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:1rem;display:flex;align-items:center;gap:10px;}
+    .club-kicker::before{content:'';width:20px;height:1px;background:var(--red);}
+    .club-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,5rem);line-height:.88;letter-spacing:1px;color:#fff;margin-bottom:1.4rem;}
+    .club-title em{color:var(--red);font-style:normal;display:block;}
+    .club-desc{color:#444;font-size:.82rem;line-height:1.75;max-width:360px;margin-bottom:2rem;}
+    /* perks list */
+    .club-perks{display:flex;flex-direction:column;gap:.6rem;margin-bottom:2.2rem;}
+    .club-perk{display:flex;align-items:center;gap:12px;font-size:.78rem;color:#666;}
+    .club-perk i{color:var(--red);width:14px;flex-shrink:0;}
+    .club-join-btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border:none;padding:1.1rem 2.6rem;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;cursor:pointer;transition:.25s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));}
+    .club-join-btn:hover{background:#ff2424;box-shadow:0 10px 30px rgba(225,29,29,.4);transform:translateY(-2px);}
+    /* right — red accent side */
+    .club-right{background:var(--red);padding:4rem 5%;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+    .club-right::before{content:'';position:absolute;top:-40%;right:-20%;width:500px;height:500px;border-radius:50%;background:rgba(0,0,0,.15);pointer-events:none;}
+    .club-right::after{content:'';position:absolute;bottom:-30%;left:-10%;width:300px;height:300px;border-radius:50%;background:rgba(0,0,0,.1);pointer-events:none;}
+    .club-badge-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(6rem,10vw,10rem);line-height:.82;color:rgba(0,0,0,.12);letter-spacing:-2px;position:absolute;right:2rem;top:50%;transform:translateY(-50%);pointer-events:none;user-select:none;}
+    .club-stats{display:flex;flex-direction:column;gap:1.8rem;position:relative;z-index:1;}
+    .club-stat-item{border-left:2px solid rgba(0,0,0,.2);padding-left:1.2rem;}
+    .club-stat-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:#fff;line-height:1;margin-bottom:2px;}
+    .club-stat-lbl{font-size:.62rem;color:rgba(0,0,0,.5);letter-spacing:3px;text-transform:uppercase;}
+    /* club input form */
+    .club-form{display:flex;gap:0;margin-top:1.6rem;position:relative;z-index:1;max-width:340px;}
+    .club-input{background:rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.2);border-right:none;color:#fff;padding:11px 16px;font-size:.82rem;border-radius:4px 0 0 4px;flex:1;outline:none;}
+    .club-input::placeholder{color:rgba(255,255,255,.4);}
+    .club-input:focus{background:rgba(0,0,0,.35);}
+    .club-submit{background:#000;border:none;color:#fff;padding:11px 18px;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:2px;cursor:pointer;border-radius:0 4px 4px 0;transition:.2s;white-space:nowrap;}
+    .club-submit:hover{background:#111;}
+    .club-fine{font-size:.62rem;color:rgba(0,0,0,.35);margin-top:.7rem;letter-spacing:.5px;position:relative;z-index:1;}
+
+    @media(max-width:900px){
+      .ugc-grid{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px;}
+      .ugc-cell:nth-child(1){grid-column:1/2;grid-row:1/3;}
+      .ugc-cell:nth-child(3){grid-column:2/3;grid-row:1/2;}
+      .ugc-cell:nth-child(4){grid-column:1/3;grid-row:3/4;}
+      .ugc-cell:nth-child(5){grid-column:2/3;grid-row:2/3;}
+      .ugc-cta{flex-direction:column;align-items:flex-start;gap:1.2rem;}
+      .club-inner{grid-template-columns:1fr;}
+      .club-right{min-height:200px;}
+    }
+    @media(max-width:600px){
+      .cart-modal{width:100%;}
+      .filter-btn{padding:7px 16px;font-size:1rem;}
+      .live-strip{gap:1.2rem;flex-wrap:wrap;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">AUR<span>A</span>X</div>
+  <div class="nav-links">
+    <a href="#tienda">Tienda</a>
+    <a href="#tecnologia">Tecnología</a>
+    <a href="#soporte">Soporte</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#" style="color:var(--red);" onclick="revealShop('camisas');return false;">Camisas</a>
+  </div>
+  <button class="cart-btn" onclick="openCart()">
+    <i class="fas fa-shopping-cart"></i> CARRITO
+    <span class="cart-badge" id="cart-counter">0</span>
+  </button>
+</nav>
+
+<!-- CART -->
+<div id="cart-modal" class="cart-modal">
+  <div class="cart-header">
+    <h2>TU CARRITO</h2>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div id="cart-items-list" class="cart-items-list">
+    <div class="empty-cart" id="cart-empty">Tu carrito está vacío</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-totals">
+      <div class="cart-row"><span>Subtotal</span><span id="cart-subtotal">$0 MXN</span></div>
+      <div class="cart-row"><span>Envío</span><span style="color:#22cc44;">Gratis</span></div>
+      <div class="cart-row total-row"><span>TOTAL</span><span class="cart-total-num" id="cart-total">$0 MXN</span></div>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">FINALIZAR COMPRA</button>
+    <button class="clear-cart-btn" onclick="clearCart()">Vaciar carrito</button>
+  </div>
+</div>
+
+<!-- HERO CINEMATIC -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?w=1800&q=90&auto=format&fit=crop&crop=center"
+         alt="Atleta AURAX"
+         onerror="this.src='https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1800&q=90&auto=format&fit=crop'"/>
+  </div>
+
+  <!-- Floating shoe -->
+  <div class="hero-shoe-float">
+    <div class="hero-shoe-anim">
+      <img class="hero-shoe-img"
+        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=90&auto=format&fit=crop"
+        alt="AURAX Shoe"/>
+    </div>
+  </div>
+
+  <!-- Stats sidebar -->
+  <div class="hero-stats">
+    <div class="h-stat">
+      <div class="h-stat-num" id="h-visitors">2,481</div>
+      <div class="h-stat-label">Visitantes hoy</div>
+      <div class="h-stat-divider"></div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-num">4.8★</div>
+      <div class="h-stat-label">Rating promedio</div>
+      <div class="h-stat-divider"></div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-num" id="h-sales">47</div>
+      <div class="h-stat-label">Ventas hoy</div>
+      <div class="h-stat-divider"></div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <!-- Main content -->
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Colección 2026 — Performance Lab</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="word-white">DOMINA</span>
+      <span class="word-red">EL</span>
+      <span class="word-outline">JUEGO</span>
+    </h1>
+    <p class="hero-sub">Equipamiento élite para quienes no conocen límites.</p>
+    <div class="hero-actions">
+      <button class="btn-red" onclick="revealShop('all')">Ver colección</button>
+      <button class="btn-ghost" onclick="document.getElementById('resenas').scrollIntoView({behavior:'smooth'})">Reseñas</button>
+    </div>
+    <!-- Category selector inside hero -->
+    <div class="hero-cats">
+      <button class="hero-cat-btn active" data-filter="all">TODOS</button>
+      <button class="hero-cat-btn" data-filter="running">🏃 RUNNING</button>
+      <button class="hero-cat-btn" data-filter="basketball">🏀 BASKETBALL</button>
+      <button class="hero-cat-btn" data-filter="camisas">👕 CAMISAS & SUÉTERES</button>
+      <button class="hero-cat-btn" data-filter="relojes">⌚ SMARTWATCHES</button>
+    </div>
+  </div>
+
+  <!-- Athlete credit -->
+  <div class="athlete-tag">
+    <i class="fas fa-camera" style="font-size:.6rem;"></i>
+    <span>Atleta AURAX Performance Lab</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-inner">ENVÍO GRATIS +$2,000 MXN &nbsp;•&nbsp; NUEVA COLECCIÓN 2026 &nbsp;•&nbsp; DEVOLUCIONES 30 DÍAS &nbsp;•&nbsp; TECNOLOGÍA REACTIVO+ FOAM &nbsp;•&nbsp; ANÁLISIS DE PISADA IA &nbsp;•&nbsp; ENVÍO GRATIS +$2,000 MXN &nbsp;•&nbsp; NUEVA COLECCIÓN 2026 &nbsp;•&nbsp; DEVOLUCIONES 30 DÍAS &nbsp;•&nbsp; TECNOLOGÍA REACTIVO+ FOAM &nbsp;•&nbsp; ANÁLISIS DE PISADA IA &nbsp;•&nbsp;</span>
+</div>
+
+<!-- ══ ATHLETE GALLERY ══ -->
+<section class="athlete-gallery">
+  <div class="ag-header">
+    <div class="ag-line"></div>
+    <span class="ag-label">AURAX × ATLETAS</span>
+    <div class="ag-line"></div>
+  </div>
+  <div class="ag-grid">
+    <div class="ag-card ag-large">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="Atleta 1"/>
+      <div class="ag-overlay">
+        <span class="ag-tag">RUNNING</span>
+        <p class="ag-quote">"Cada kilómetro con AURAX es una declaración."</p>
+      </div>
+    </div>
+    <div class="ag-col">
+      <div class="ag-card">
+        <img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=700&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="Atleta 2"/>
+        <div class="ag-overlay">
+          <span class="ag-tag">TRAINING</span>
+          <p class="ag-quote">"Rendimiento sin compromisos."</p>
+        </div>
+      </div>
+      <div class="ag-card">
+        <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?w=700&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="Atleta 3"/>
+        <div class="ag-overlay">
+          <span class="ag-tag">BASKETBALL</span>
+          <p class="ag-quote">"La cancha es mi territorio."</p>
+        </div>
+      </div>
+    </div>
+    <div class="ag-col">
+      <div class="ag-card">
+        <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=700&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="Atleta 4"/>
+        <div class="ag-overlay">
+          <span class="ag-tag">OUTDOOR</span>
+          <p class="ag-quote">"Sin límites, sin excusas."</p>
+        </div>
+      </div>
+      <div class="ag-card">
+        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=700&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="Atleta 5"/>
+        <div class="ag-overlay">
+          <span class="ag-tag">LIFESTYLE</span>
+          <p class="ag-quote">"Estilo que compite al más alto nivel."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- scroll strip of more athletes -->
+  <div class="ag-strip">
+    <div class="ag-strip-inner">
+      <div class="ag-strip-card"><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400&q=80&auto=format&fit=crop&crop=center" loading="lazy" alt="s1"/><span>SPEED</span></div>
+      <div class="ag-strip-card"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=400&q=80&auto=format&fit=crop&crop=center" loading="lazy" alt="s2"/><span>POWER</span></div>
+      <div class="ag-strip-card"><img src="https://images.unsplash.com/photo-1461897104016-0b3b00cc81ee?w=400&q=80&auto=format&fit=crop&crop=center" loading="lazy" alt="s3"/><span>ENDURANCE</span></div>
+      <div class="ag-strip-card"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&q=80&auto=format&fit=crop&crop=center" loading="lazy" alt="s4"/><span>PRECISION</span></div>
+      <div class="ag-strip-card"><img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?w=400&q=80&auto=format&fit=crop&crop=center" loading="lazy" alt="s5"/><span>DOMINA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SEASONS SLIDER ══ -->
+<section class="seasons-section">
+
+  <!-- VERANO -->
+  <div class="season-block season-summer" id="slider-summer">
+    <div class="season-bg">
+      <!-- Slides verano: running, atletismo, pista -->
+      <div class="season-slide active">
+        <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=1400&q=85&auto=format&fit=crop&crop=center" alt="Verano 1"/>
+      </div>
+      <div class="season-slide">
+        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1400&q=85&auto=format&fit=crop&crop=center" alt="Verano 2"/>
+      </div>
+      <div class="season-slide">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1400&q=85&auto=format&fit=crop&crop=center" alt="Verano 3"/>
+      </div>
+      <div class="season-slide">
+        <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=1400&q=85&auto=format&fit=crop&crop=center" alt="Verano 4"/>
+      </div>
+    </div>
+
+    <!-- Texto -->
+    <div class="season-content">
+      <div class="season-badge">☀️ TEMPORADA VERANO</div>
+      <h2 class="season-title">VERANO<br><span>2026</span></h2>
+      <p class="season-slide-label" id="summer-label">RUNNING · PISTA · OUTDOOR</p>
+      <p class="season-desc">Ligereza extrema. Ventilación máxima. Diseñados para el calor más intenso.</p>
+      <button class="season-btn" onclick="revealShop('running')">Ver colección verano</button>
+    </div>
+
+    <!-- Zapatilla flotante -->
+    <div class="season-shoe">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=85&auto=format&fit=crop" loading="lazy" alt="Shoe verano" class="season-shoe-img season-shoe-float"/>
+    </div>
+
+    <!-- Controles -->
+    <div class="season-counter"><span id="summer-current">01</span> / 04</div>
+    <button class="season-arrow prev" onclick="seasonSlide('summer',-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="season-arrow next" onclick="seasonSlide('summer',1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="season-dots" id="summer-dots">
+      <button class="s-dot active" onclick="seasonGo('summer',0)"></button>
+      <button class="s-dot" onclick="seasonGo('summer',1)"></button>
+      <button class="s-dot" onclick="seasonGo('summer',2)"></button>
+      <button class="s-dot" onclick="seasonGo('summer',3)"></button>
+    </div>
+    <div class="season-progress" id="summer-progress"></div>
+  </div>
+
+  <!-- INVIERNO -->
+  <div class="season-block season-winter" id="slider-winter">
+    <div class="season-bg">
+      <!-- Slides invierno: basketball, cancha, training indoor -->
+      <div class="season-slide active">
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=1400&q=85&auto=format&fit=crop&crop=center" alt="Invierno 1"/>
+      </div>
+      <div class="season-slide">
+        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1400&q=85&auto=format&fit=crop&crop=center" alt="Invierno 2"/>
+      </div>
+      <div class="season-slide">
+        <img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=1400&q=85&auto=format&fit=crop&crop=center" alt="Invierno 3"/>
+      </div>
+      <div class="season-slide">
+        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=1400&q=85&auto=format&fit=crop&crop=center" alt="Invierno 4"/>
+      </div>
+    </div>
+
+    <!-- Texto (alineado a la derecha) -->
+    <div class="season-content season-content-right">
+      <div class="season-badge" style="color:var(--blue-ice);border-color:var(--blue-ice);">❄️ TEMPORADA INVIERNO</div>
+      <h2 class="season-title" style="-webkit-text-stroke:2px var(--blue-ice);color:transparent;">INVIERNO<br><span style="color:#fff;-webkit-text-stroke:0;">2026</span></h2>
+      <p class="season-slide-label" id="winter-label" style="text-align:right;">BASKETBALL · TRAINING · INDOOR</p>
+      <p class="season-desc">Protección total. Agarre en superficies frías. Construidos para no rendirse.</p>
+      <button class="season-btn" style="border-color:var(--blue-ice);color:var(--blue-ice);" onclick="revealShop('basketball')">Ver colección invierno</button>
+    </div>
+
+    <!-- Zapatilla flotante -->
+    <div class="season-shoe season-shoe-left">
+      <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=600&q=85&auto=format&fit=crop" loading="lazy" alt="Shoe invierno" class="season-shoe-img season-shoe-float"/>
+    </div>
+
+    <!-- Controles -->
+    <div class="season-counter" style="left:5%;right:auto;"><span id="winter-current">01</span> / 04</div>
+    <button class="season-arrow prev" onclick="seasonSlide('winter',-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="season-arrow next" onclick="seasonSlide('winter',1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="season-dots" id="winter-dots">
+      <button class="s-dot active" onclick="seasonGo('winter',0)"></button>
+      <button class="s-dot" onclick="seasonGo('winter',1)"></button>
+      <button class="s-dot" onclick="seasonGo('winter',2)"></button>
+      <button class="s-dot" onclick="seasonGo('winter',3)"></button>
+    </div>
+    <div class="season-progress" id="winter-progress"></div>
+  </div>
+
+</section>
+
+<!-- ══ FEATURED CATEGORIES GRID ══ -->
+<section class="featured-cats">
+  <h2 class="fc-title">EXPLORA POR <span>CATEGORÍA</span></h2>
+  <div class="fc-grid">
+    <div class="fc-card fc-big" onclick="revealShop('running')">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="Running"/>
+      <div class="fc-info"><span class="fc-tag">🏃</span><h3>RUNNING</h3><p>5 modelos</p></div>
+    </div>
+    <div class="fc-card" onclick="revealShop('basketball')">
+      <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="Basketball"/>
+      <div class="fc-info"><span class="fc-tag">🏀</span><h3>BASKETBALL</h3><p>10 modelos</p></div>
+    </div>
+    <div class="fc-card" onclick="revealShop('camisas')">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="Camisas"/>
+      <div class="fc-info"><span class="fc-tag">👕</span><h3>CAMISAS & SUÉTERES</h3><p>8 modelos</p></div>
+    </div>
+    <div class="fc-card" onclick="revealShop('relojes')">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="Relojes"/>
+      <div class="fc-info"><span class="fc-tag">⌚</span><h3>SMARTWATCHES</h3><p>5 modelos</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE STATS -->
+<div class="live-strip">
+  <div class="live-visitors"><span class="live-dot"></span><strong id="live-count">138</strong>&nbsp;personas viendo la tienda ahora</div>
+  <div class="live-stat"><i class="fas fa-fire" style="color:var(--red);font-size:.75rem;"></i>&nbsp;<strong id="sales-today">47</strong>&nbsp;ventas hoy</div>
+  <div class="live-stat"><i class="fas fa-star" style="color:#f5a623;font-size:.75rem;"></i>&nbsp;<strong>4.8 / 5</strong>&nbsp;calificación promedio</div>
+  <div class="live-stat"><i class="fas fa-truck" style="color:#22cc44;font-size:.75rem;"></i>&nbsp;Envío express disponible</div>
+</div>
+
+<!-- SUPPORT BAR -->
+<div class="support-bar">
+  <div class="support-item"><i class="fas fa-truck-fast"></i><span>Envío gratis +$2,000</span></div>
+  <div class="support-item"><i class="fas fa-robot"></i><span>Asesoría biomecánica IA</span></div>
+  <div class="support-item"><i class="fas fa-undo-alt"></i><span>Garantía 30 días</span></div>
+  <div class="support-item"><i class="fas fa-chart-line"></i><span>Rendimiento garantizado</span></div>
+</div>
+
+<!-- FILTERS sticky bar — hidden until hero cats clicked -->
+<div class="filter-section" id="filter-bar" style="display:none;">
+  <button class="filter-btn active" data-filter="all">TODOS</button>
+  <button class="filter-btn" data-filter="running">🏃 RUNNING</button>
+  <button class="filter-btn" data-filter="basketball">🏀 BASKETBALL</button>
+  <button class="filter-btn" data-filter="camisas">👕 CAMISAS & SUÉTERES</button>
+  <button class="filter-btn" data-filter="relojes">⌚ SMARTWATCHES</button>
+</div>
+
+<!-- SHOP — hidden until category chosen -->
+<section class="shop-section" id="tienda" style="display:none;">
+  <div class="shop-section-title">TIENDA <span>AURAX</span></div>
+  <p class="shop-section-subtitle" id="shop-subtitle">Todos los productos</p>
+  <div class="shop-grid" id="main-grid"></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-lbl">Clientes satisfechos</div></div>
+  <div class="stat-item"><div class="stat-num">120+</div><div class="stat-lbl">Modelos exclusivos</div></div>
+  <div class="stat-item"><div class="stat-num">24H</div><div class="stat-lbl">Envío express</div></div>
+  <div class="stat-item"><div class="stat-num" id="page-visits">18,472</div><div class="stat-lbl">Visitas esta semana</div></div>
+</div>
+
+<!-- TECH -->
+<section class="tech-section" id="tecnologia">
+  <h2 class="section-title-center">TECNOLOGÍA <span>AURAX</span></h2>
+  <div class="help-grid">
+    <div class="tech-card"><i class="fas fa-microchip"></i><h3>Reactivo+ Foam</h3><p>Retorno energético del 87%. La espuma más avanzada del mercado absorbe impactos y devuelve energía con cada zancada.</p><button class="tech-btn">Leer más</button></div>
+    <div class="tech-card"><i class="fas fa-heartbeat"></i><h3>Biomecánica IA</h3><p>Análisis de pisada por inteligencia artificial. Encuentra el modelo perfecto para tu tipo de pisada en segundos.</p><button class="tech-btn">Agendar estudio</button></div>
+    <div class="tech-card"><i class="fas fa-cloud-sun"></i><h3>Dri-Node 3D</h3><p>Sistema de ventilación tridimensional que regula la temperatura del pie en cualquier condición climática.</p><button class="tech-btn">Ver tecnología</button></div>
+    <div class="tech-card"><i class="fas fa-charging-station"></i><h3>Smart Sensor Sync</h3><p>Métricas de VO2 max, cadencia y potencia sincronizadas con tu smartphone en tiempo real.</p><button class="tech-btn">Comparar modelos</button></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <h2 class="section-title-center" style="margin-bottom:2rem;">PREGUNTAS <span style="color:var(--red);">FRECUENTES</span></h2>
+  <div class="faq-grid">
+    <div class="faq-item"><div class="faq-q">¿Cómo lavar mis AURAX?<span class="faq-icon">+</span></div><div class="faq-a">Se recomienda lavado a mano con agua fría y jabón neutro. Evitar el lavado en lavadora y el secado en secadora. Dejar secar al aire libre en lugar fresco y ventilado.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Los tenis son resistentes al agua?<span class="faq-icon">+</span></div><div class="faq-a">Los modelos de la línea Running Pro cuentan con certificación 5ATM. Los modelos de Basketball y Lifestyle tienen tratamiento hidrófugo básico.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Cuál es la política de devoluciones?<span class="faq-icon">+</span></div><div class="faq-a">Aceptamos devoluciones dentro de los primeros 30 días naturales desde la recepción. El producto debe estar sin uso y en su empaque original. El envío de devolución es gratuito.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Cómo sé qué talla elegir?<span class="faq-icon">+</span></div><div class="faq-a">Recomendamos usar nuestra guía de tallas disponible en la sección de soporte. En general, las AURAX son de talla exacta. Si estás entre dos tallas, elige la más grande.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Cuánto tarda el envío?<span class="faq-icon">+</span></div><div class="faq-a">Envío estándar: 3-5 días hábiles. Envío express 24h disponible con costo adicional. Para pedidos mayores a $2,000 MXN el envío estándar es completamente gratuito.</div></div>
+  </div>
+</section>
+
+<!-- SUPPORT FORM -->
+<section class="support-section" id="soporte">
+  <div class="support-container">
+    <h3><i class="fas fa-headset" style="color:var(--red);"></i> Centro de soporte</h3>
+    <p>Respondemos en menos de 24 horas hábiles. Tu satisfacción es nuestra prioridad.</p>
+    <div class="form-grid">
+      <input class="form-input" type="text" id="complaint-name" placeholder="Tu nombre"/>
+      <input class="form-input" type="email" id="complaint-email" placeholder="Email"/>
+      <select class="form-select form-full" id="complaint-type">
+        <option value="">Tipo de consulta</option>
+        <option value="queja">Reclamo</option>
+        <option value="devolucion">Devolución</option>
+        <option value="talla">Guía de tallas</option>
+        <option value="envio">Seguimiento de envío</option>
+        <option value="otro">Otro</option>
+      </select>
+      <textarea class="form-input form-full" id="complaint-msg" rows="3" placeholder="Describe tu caso..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitComplaint()">Enviar mensaje</button>
+    <p id="support-success" style="color:#22cc44;font-size:.8rem;margin-top:.8rem;display:none;">✓ Mensaje enviado. Te responderemos pronto.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="resenas">
+  <h2 class="section-title-center">RESEÑAS <span>REALES</span></h2>
+
+  <!-- Rating overview -->
+  <div class="rating-overview">
+    <div class="big-num">4.8</div>
+    <div class="rating-right">
+      <div class="stars-row">★★★★★</div>
+      <div class="rating-count">Basado en 3,241 reseñas verificadas</div>
+      <div class="bar-rows">
+        <div class="bar-row"><span class="bar-lbl">5★</span><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div><span class="bar-pct">76%</span></div>
+        <div class="bar-row"><span class="bar-lbl">4★</span><div class="bar-track"><div class="bar-fill" style="width:16%"></div></div><span class="bar-pct">16%</span></div>
+        <div class="bar-row"><span class="bar-lbl">3★</span><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div><span class="bar-pct">5%</span></div>
+        <div class="bar-row"><span class="bar-lbl">2★</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><span class="bar-pct">2%</span></div>
+        <div class="bar-row"><span class="bar-lbl">1★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-pct">1%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid" id="review-list">
+    <div class="review-card"><div class="review-top"><div><p class="rev-name">Julián C.</p><p class="rev-meta">Guadalajara, MX — hace 2 días</p></div><div class="rev-stars">★★★★★</div></div><p class="rev-product">Speed Pro X3</p><p class="rev-text">Reactividad brutal en cada kilómetro. Los usé en mi primera media maratón y la amortiguación se siente desde el primer paso. Totalmente recomendados.</p><div class="rev-verified"><span class="v-dot"></span>Compra verificada</div></div>
+    <div class="review-card"><div class="review-top"><div><p class="rev-name">Daniela R.</p><p class="rev-meta">CDMX — hace 4 días</p></div><div class="rev-stars">★★★★★</div></div><p class="rev-product">Dunk Elite B5</p><p class="rev-text">Precisión excelente en la cancha. El soporte lateral es increíble y el diseño es muy llamativo. Ya los recomendé con todo mi equipo de básquet.</p><div class="rev-verified"><span class="v-dot"></span>Compra verificada</div></div>
+    <div class="review-card"><div class="review-top"><div><p class="rev-name">Rodrigo T.</p><p class="rev-meta">Monterrey, MX — hace 1 semana</p></div><div class="rev-stars">★★★★☆</div></div><p class="rev-product">Aurax Pulse G2</p><p class="rev-text">El smartwatch es increíble, el monitoreo de VO2 max es muy preciso. Le quito una estrella porque la correa tardó más de lo esperado en llegar.</p><div class="rev-verified"><span class="v-dot"></span>Compra verificada</div></div>
+    <div class="review-card"><div class="review-top"><div><p class="rev-name">Sofía M.</p><p class="rev-meta">Tijuana, MX — hace 1 semana</p></div><div class="rev-stars">★★★★★</div></div><p class="rev-product">Speed Pro X7</p><p class="rev-text">Son los tenis más cómodos que he tenido. Los uso para correr 10K diarios y los pies no duelen nada. El material es muy resistente, ya tienen 3 meses.</p><div class="rev-verified"><span class="v-dot"></span>Compra verificada</div></div>
+    <div class="review-card"><div class="review-top"><div><p class="rev-name">Miguel Á.</p><p class="rev-meta">Puebla, MX — hace 2 semanas</p></div><div class="rev-stars">★★★★★</div></div><p class="rev-product">Dunk Elite B8</p><p class="rev-text">Excelentes para jugar en cancha exterior. Los tacos agripan perfecto y el diseño negro-rojo está increíble. Llegaron en 2 días, muy rápido.</p><div class="rev-verified"><span class="v-dot"></span>Compra verificada</div></div>
+    <div class="review-card"><div class="review-top"><div><p class="rev-name">Valentina S.</p><p class="rev-meta">Querétaro, MX — hace 3 semanas</p></div><div class="rev-stars">★★★★★</div></div><p class="rev-product">Aurax Pulse G4</p><p class="rev-text">El smartwatch conecta perfecto con mi iPhone. Las métricas de entrenamiento son muy detalladas y la batería dura casi 5 días. 100% recomendado.</p><div class="rev-verified"><span class="v-dot"></span>Compra verificada</div></div>
+  </div>
+
+  <!-- Write review -->
+  <div class="write-box">
+    <h4>ESCRIBE TU RESEÑA</h4>
+    <div style="margin-bottom:1rem;">
+      <p style="font-size:.68rem;color:#555;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Tu calificación</p>
+      <div class="star-picker" id="star-picker">
+        <span class="sp" data-v="1">★</span>
+        <span class="sp" data-v="2">★</span>
+        <span class="sp" data-v="3">★</span>
+        <span class="sp" data-v="4">★</span>
+        <span class="sp" data-v="5">★</span>
+      </div>
+    </div>
+    <div class="rev-form-grid">
+      <input class="form-input" type="text" id="rev-name" placeholder="Tu nombre"/>
+      <input class="form-input" type="text" id="rev-product" placeholder="Producto comprado"/>
+      <textarea class="form-input rev-form-full" id="rev-text" rows="3" placeholder="Cuéntanos tu experiencia..."></textarea>
+    </div>
+    <button class="pub-btn" onclick="addReview()">Publicar reseña</button>
+    <p class="rev-success" id="rev-success">¡Gracias! Tu reseña fue publicada.</p>
+  </div>
+</section>
+
+<!-- ══ COMUNIDAD AURAX — UGC GALLERY ══ -->
+<section class="ugc-section" id="comunidad">
+
+  <div class="ugc-header">
+    <div class="ugc-header-left">
+      <div class="ugc-kicker">Comunidad AURAX</div>
+      <h2 class="ugc-title">LA CALLE<br>ES <span>NUESTRA.</span></h2>
+      <p class="ugc-sub">Personas reales. Rendimiento real. Comparte tu look y aparece aquí.</p>
+    </div>
+    <div class="ugc-header-right">
+      <div class="ugc-insta-handle"><i class="fab fa-instagram"></i>@auraxlabs · 284K seguidores</div>
+    </div>
+  </div>
+
+  <!-- Galería UGC masonry -->
+  <div class="ugc-grid">
+    <div class="ugc-cell">
+      <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="comunidad 1"/>
+      <div class="ugc-overlay"><p class="ugc-user">@mariana_run</p><p class="ugc-tag">Speed Pro X5</p></div>
+    </div>
+    <div class="ugc-cell">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="comunidad 2"/>
+      <div class="ugc-overlay"><p class="ugc-user">@carlosfit_mx</p><p class="ugc-tag">Dunk Elite B4</p></div>
+    </div>
+    <div class="ugc-cell">
+      <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="comunidad 3"/>
+      <div class="ugc-overlay"><p class="ugc-user">@sofi.active</p><p class="ugc-tag">Speed Pro X9</p></div>
+    </div>
+    <div class="ugc-cell">
+      <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=700&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="comunidad 4"/>
+      <div class="ugc-overlay"><p class="ugc-user">@rodrigo_bsk</p><p class="ugc-tag">Dunk Elite B8</p></div>
+    </div>
+    <div class="ugc-cell">
+      <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&q=85&auto=format&fit=crop&crop=center" loading="lazy" alt="comunidad 5"/>
+      <div class="ugc-overlay"><p class="ugc-user">@vale_style</p><p class="ugc-tag">Aurax Pulse G3</p></div>
+    </div>
+  </div>
+
+  <!-- CTA Aparecer en galería -->
+  <div class="ugc-cta">
+    <div class="ugc-cta-text">
+      <h4>¿QUIERES APARECER AQUÍ?</h4>
+      <p>Etiqueta tu compra con <span>#AURAXLABS</span> y podrías aparecer en nuestra galería oficial.</p>
+    </div>
+    <button class="ugc-appear-btn" onclick="window.open('https://instagram.com','_blank')">
+      <i class="fab fa-instagram"></i> APARECER EN NUESTRA GALERÍA
+    </button>
+  </div>
+
+</section>
+
+<!-- ══ CLUB EXCLUSIVO AURAX ══ -->
+<section class="club-section" id="club">
+  <div class="club-inner">
+
+    <!-- Left: text + perks -->
+    <div class="club-left">
+      <div class="club-kicker">Membresía AURAX</div>
+      <h2 class="club-title">ACCESO<br><em>TOTAL.</em></h2>
+      <p class="club-desc">Únete al club y domina antes que nadie. Envíos gratis siempre, drops exclusivos y acceso a productos que no están en la tienda general.</p>
+      <div class="club-perks">
+        <div class="club-perk"><i class="fas fa-truck"></i> Envío gratis en todos tus pedidos, siempre</div>
+        <div class="club-perk"><i class="fas fa-bolt"></i> Acceso anticipado a lanzamientos y drops</div>
+        <div class="club-perk"><i class="fas fa-lock"></i> Productos exclusivos solo para miembros</div>
+        <div class="club-perk"><i class="fas fa-percent"></i> Descuentos permanentes en toda la tienda</div>
+        <div class="club-perk"><i class="fas fa-headset"></i> Soporte prioritario 24/7</div>
+      </div>
+      <button class="club-join-btn">
+        UNIRME AL CLUB <i class="fas fa-arrow-right" style="font-size:.8rem;"></i>
+      </button>
+    </div>
+
+    <!-- Right: red panel with stats + email form -->
+    <div class="club-right">
+      <div class="club-badge-big">VIP</div>
+      <div class="club-stats">
+        <div class="club-stat-item">
+          <div class="club-stat-num">12K+</div>
+          <div class="club-stat-lbl">Miembros activos</div>
+        </div>
+        <div class="club-stat-item">
+          <div class="club-stat-num">$0</div>
+          <div class="club-stat-lbl">Costo de membresía</div>
+        </div>
+        <div class="club-stat-item">
+          <div class="club-stat-num">48H</div>
+          <div class="club-stat-lbl">Acceso anticipado a drops</div>
+        </div>
+      </div>
+      <div class="club-form">
+        <input class="club-input" type="email" placeholder="tu@email.com"/>
+        <button class="club-submit">ENTRAR</button>
+      </div>
+      <p class="club-fine">Sin spam. Sin compromisos. Solo AURAX.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="f-logo">AUR<span>A</span>X</div>
+      <p class="f-desc">Tenis y equipamiento deportivo élite. Diseñados para dominar cada terreno, cada temporada.</p>
+      <div class="f-social">
+        <div class="f-soc-btn"><i class="fab fa-instagram"></i></div>
+        <div class="f-soc-btn"><i class="fab fa-tiktok"></i></div>
+        <div class="f-soc-btn"><i class="fab fa-twitter"></i></div>
+        <div class="f-soc-btn"><i class="fab fa-youtube"></i></div>
+      </div>
+      <div class="f-newsletter">
+        <p>Newsletter — Novedades y ofertas</p>
+        <div class="f-newsletter-row">
+          <input type="email" placeholder="tu@email.com"/>
+          <button>OK</button>
+        </div>
+      </div>
+    </div>
+    <div class="f-col"><h4>Productos</h4><ul>
+      <li><a href="#">Running</a></li>
+      <li><a href="#">Basketball</a></li>
+      <li><a href="#">Camisas & Suéteres</a></li>
+      <li><a href="#">Smartwatches</a></li>
+      <li><a href="#">Novedades 2026</a></li>
+    </ul></div>
+    <div class="f-col"><h4>Ayuda</h4><ul>
+      <li><a href="#">Mi cuenta</a></li>
+      <li><a href="#">Mis pedidos</a></li>
+      <li><a href="#">Devoluciones</a></li>
+      <li><a href="#">Guía de tallas</a></li>
+      <li><a href="#">Envíos</a></li>
+    </ul></div>
+    <div class="f-col"><h4>Aurax</h4><ul>
+      <li><a href="#">Nosotros</a></li>
+      <li><a href="#">Tecnología</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Trabaja con nosotros</a></li>
+      <li><a href="#">Prensa</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 AURAX LABS — Innovación biomecánica · Todos los derechos reservados</p>
+    <div class="footer-pay">
+      <span class="pay-tag">VISA</span>
+      <span class="pay-tag">MASTERCARD</span>
+      <span class="pay-tag">OXXO</span>
+      <span class="pay-tag">SPEI</span>
+      <span class="pay-tag">PAYPAL</span>
+    </div>
+    <p class="footer-copy">MX &nbsp;|&nbsp; MXN $ &nbsp;|&nbsp; Español</p>
+  </div>
+</footer>
+
+<script>
+// ── PRODUCTS DATA with curated Unsplash sport shoe images ──
+const products = [
+  // RUNNING — all dark/dramatic backgrounds, cropped shoes
+  {cat:'running',name:'SPEED PRO X1',price:2100,badge:'new',
+   img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'running',name:'SPEED PRO X3',price:2300,badge:'',
+   img:'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'running',name:'SPEED PRO X5',price:2500,badge:'hot',
+   img:'https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'running',name:'SPEED PRO X7',price:2700,badge:'',
+   img:'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'running',name:'SPEED PRO X9',price:2900,badge:'new',
+   img:'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  // BASKETBALL — high-top court shoes, dark & editorial
+  {cat:'basketball',name:'DUNK ELITE B1',price:3100,badge:'',
+   img:'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'basketball',name:'DUNK ELITE B2',price:3200,badge:'hot',
+   img:'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'basketball',name:'DUNK ELITE B3',price:3300,badge:'',
+   img:'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'basketball',name:'DUNK ELITE B4',price:3400,badge:'sale',
+   img:'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'basketball',name:'DUNK ELITE B5',price:3500,badge:'',
+   img:'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'basketball',name:'DUNK ELITE B6',price:3600,badge:'new',
+   img:'https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'basketball',name:'DUNK ELITE B7',price:3700,badge:'',
+   img:'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'basketball',name:'DUNK ELITE B8',price:3800,badge:'hot',
+   img:'https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'basketball',name:'DUNK ELITE B9',price:3900,badge:'',
+   img:'https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'basketball',name:'DUNK ELITE B10',price:4000,badge:'new',
+   img:'https://images.unsplash.com/photo-1562183241-840b8af0721e?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  // CAMISAS DEPORTIVAS Y FÚTBOL
+  {cat:'camisas',name:'AURAX STRIKER KIT',price:899,badge:'new',
+   img:'https://images.unsplash.com/photo-1622151834677-70f982c9adef?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'camisas',name:'AURAX TRAINING TEE',price:699,badge:'',
+   img:'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'camisas',name:'AURAX DRI-FIT PRO',price:799,badge:'hot',
+   img:'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'camisas',name:'AURAX COMPRESSION LS',price:950,badge:'',
+   img:'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'camisas',name:'AURAX WARM-UP JACKET',price:1499,badge:'new',
+   img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'camisas',name:'AURAX FOOTBALL AWAY',price:1199,badge:'',
+   img:'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  // SMARTWATCHES
+  {cat:'relojes',name:'AURAX PULSE G1',price:4500,badge:'new',
+   img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'relojes',name:'AURAX PULSE G2',price:4800,badge:'',
+   img:'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'relojes',name:'AURAX PULSE G3',price:5200,badge:'hot',
+   img:'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'relojes',name:'AURAX PULSE G4',price:5500,badge:'',
+   img:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+  {cat:'relojes',name:'AURAX PULSE G5',price:6000,badge:'new',
+   img:'https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=600&h=500&q=85&auto=format&fit=crop&crop=center'},
+];
+
+let cartItems = [];
+
+// ── RENDER PRODUCTS ──
+const catLabels = {all:'Todos los productos',running:'Running — Zapatillas',basketball:'Basketball — Calzado de cancha',camisas:'Camisas & Suéteres — Ropa deportiva',relojes:'Smartwatches — Tecnología'};
+function renderProducts(cat){
+  const filtered = cat==='all' ? products : products.filter(p=>p.cat===cat);
+  const grid = document.getElementById('main-grid');
+  const subtitle = document.getElementById('shop-subtitle');
+  if(subtitle) subtitle.textContent = (catLabels[cat]||'') + ' — ' + filtered.length + ' productos';
+  grid.innerHTML = '';
+  filtered.forEach(prod=>{
+    const badgeHTML = prod.badge
+      ? `<span class="card-badge badge-${prod.badge}">${prod.badge==='new'?'Nuevo':prod.badge==='hot'?'🔥 Hot':'-15%'}</span>` : '';
+    const div = document.createElement('div');
+    div.className='card';
+    div.dataset.name=prod.name; div.dataset.cat=prod.cat;
+    const isCamisa = prod.cat === 'camisas';
+    const sizeOptions = isCamisa
+      ? ['S','M','L','XL','XXL'].map(s=>`<div class="size-btn" data-size="${s}">${s}</div>`).join('')
+      : `<div class="size-btn" data-size="26">26</div>
+         <div class="size-btn" data-size="27">27</div>
+         <div class="size-btn" data-size="28">28</div>
+         <div class="size-btn" data-size="29">29</div>
+         <div class="size-btn out" title="Agotado">30</div>`;
+    const colorDots = isCamisa
+      ? `<div class="card-colors"><div class="color-dot" style="background:#1a1a1a;" title="Negro"></div><div class="color-dot" style="background:#e11d1d;" title="Rojo"></div><div class="color-dot" style="background:#2d5fa6;" title="Azul"></div></div>`
+      : `<div class="card-colors"><div class="color-dot" style="background:#f5f5f5;" title="Blanco"></div><div class="color-dot" style="background:#1a1a1a;" title="Negro"></div><div class="color-dot" style="background:#e11d1d;" title="Rojo"></div></div>`;
+    div.innerHTML=`
+      ${badgeHTML}
+      <button class="card-wish" title="Guardar en favoritos"><i class="far fa-heart"></i></button>
+      <div class="card-img"><img src="${prod.img}" alt="${prod.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=500&q=85&auto=format&fit=crop';"/></div>
+      <div class="card-info">
+        <p class="card-cat">${prod.cat === 'camisas' ? 'camisas & suéteres' : prod.cat}</p>
+        <h3 class="card-title">${prod.name}</h3>
+        ${colorDots}
+        <div class="price-row"><span class="price">$${prod.price.toLocaleString()} MXN</span></div>
+        <div class="size-selector">${sizeOptions}</div>
+        <button class="buy-btn">AGREGAR AL CARRITO</button>
+      </div>`;
+    // wishlist toggle
+    div.querySelector('.card-wish').addEventListener('click',e=>{
+      e.stopPropagation();
+      const btn = e.currentTarget;
+      const ico = btn.querySelector('i');
+      ico.classList.toggle('far'); ico.classList.toggle('fas');
+      btn.style.color = ico.classList.contains('fas') ? 'var(--red)' : '';
+      btn.style.borderColor = ico.classList.contains('fas') ? 'var(--red)' : '';
+    });
+    let activeSize=null;
+    div.querySelectorAll('.size-btn:not(.out)').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        e.stopPropagation();
+        div.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSize=btn.dataset.size;
+      });
+    });
+    div.querySelector('.buy-btn').addEventListener('click',()=>{
+      if(!activeSize){
+        const bBtn=div.querySelector('.buy-btn');
+        bBtn.textContent='← Elige una talla';
+        bBtn.style.background='#1a1a1a'; bBtn.style.color='#888';
+        setTimeout(()=>{bBtn.textContent='AGREGAR AL CARRITO';bBtn.style.background='';bBtn.style.color='';},1500);
+        return;
+      }
+      addToCart(prod,activeSize);
+    });
+    grid.appendChild(div);
+  });
+}
+
+// ── CART ──
+function addToCart(prod,size){
+  const key=prod.name+'-'+size;
+  const ex=cartItems.find(i=>i.key===key);
+  if(ex){ex.qty++;}else{cartItems.push({key,name:prod.name,cat:prod.cat,price:prod.price,img:prod.img,size,qty:1});}
+  updateCartUI();
+}
+function removeItem(key){cartItems=cartItems.filter(i=>i.key!==key);updateCartUI();}
+function changeQty(key,d){
+  const item=cartItems.find(i=>i.key===key);
+  if(!item)return;
+  item.qty+=d;
+  if(item.qty<=0)cartItems=cartItems.filter(i=>i.key!==key);
+  updateCartUI();
+}
+function clearCart(){cartItems=[];updateCartUI();}
+function updateCartUI(){
+  const count=cartItems.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-counter').textContent=count;
+  const total=cartItems.reduce((s,i)=>s+i.price*i.qty,0);
+  const fmt=n=>'$'+n.toLocaleString()+' MXN';
+  document.getElementById('cart-subtotal').textContent=fmt(total);
+  document.getElementById('cart-total').textContent=fmt(total);
+  const list=document.getElementById('cart-items-list');
+  const empty=document.getElementById('cart-empty');
+  list.querySelectorAll('.cart-item').forEach(el=>el.remove());
+  if(cartItems.length===0){empty.style.display='block';return;}
+  empty.style.display='none';
+  cartItems.forEach(item=>{
+    const d=document.createElement('div');
+    d.className='cart-item';
+    d.innerHTML=`
+      <div class="ci-thumb"><img src="${item.img}" alt="${item.name}"/></div>
+      <div class="ci-info">
+        <p class="ci-name">${item.name}</p>
+        <p class="ci-meta">Talla MX ${item.size}</p>
+        <p class="ci-price">$${(item.price*item.qty).toLocaleString()} MXN</p>
+        <div class="ci-qty">
+          <button class="qty-btn" onclick="changeQty('${item.key}',-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.key}',1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" onclick="removeItem('${item.key}')">✕</button>`;
+    list.appendChild(d);
+  });
+}
+function openCart(){document.getElementById('cart-modal').classList.add('show');}
+function closeCart(){document.getElementById('cart-modal').classList.remove('show');}
+document.getElementById('cart-modal').addEventListener('click',e=>{if(e.target===document.getElementById('cart-modal'))closeCart();});
+function checkout(){
+  if(!cartItems.length){alert('Carrito vacío');return;}
+  alert('✅ ¡Gracias por tu compra AURAX! Te enviaremos la confirmación por email.');
+  cartItems=[];updateCartUI();closeCart();
+}
+
+function revealShop(filter){
+  const shopEl=document.getElementById('tienda');
+  const filterBar=document.getElementById('filter-bar');
+  shopEl.style.display='block';
+  filterBar.style.display='flex';
+  renderProducts(filter);
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+  document.querySelectorAll('.hero-cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+  setTimeout(()=>shopEl.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+// ── FILTERS (sticky bar) ──
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    // sync hero cats
+    document.querySelectorAll('.hero-cat-btn').forEach(b=>b.classList.remove('active'));
+    const hcBtn=document.querySelector(`.hero-cat-btn[data-filter="${btn.dataset.filter}"]`);
+    if(hcBtn)hcBtn.classList.add('active');
+    renderProducts(btn.dataset.filter);
+    document.getElementById('main-grid').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// ── HERO CATEGORY BUTTONS ──
+document.querySelectorAll('.hero-cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const filter=btn.dataset.filter;
+    // mark active on hero cats
+    document.querySelectorAll('.hero-cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    // sync sticky filter
+    document.querySelectorAll('.filter-btn').forEach(b=>{
+      b.classList.toggle('active',b.dataset.filter===filter);
+    });
+    // reveal sections
+    const shopEl=document.getElementById('tienda');
+    const filterBar=document.getElementById('filter-bar');
+    shopEl.style.display='block';
+    filterBar.style.display='flex';
+    renderProducts(filter);
+    setTimeout(()=>shopEl.scrollIntoView({behavior:'smooth',block:'start'}),80);
+  });
+});
+
+// ── FAQ TOGGLE ──
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    item.classList.toggle('open');
+  });
+});
+
+// ── REVIEWS ──
+let selectedRating=0;
+const stars=document.querySelectorAll('.sp');
+stars.forEach(s=>{
+  s.addEventListener('mouseenter',()=>stars.forEach(st=>st.classList.toggle('lit',+st.dataset.v<=+s.dataset.v)));
+  s.addEventListener('mouseleave',()=>stars.forEach(st=>st.classList.toggle('lit',+st.dataset.v<=selectedRating)));
+  s.addEventListener('click',()=>{selectedRating=+s.dataset.v;stars.forEach(st=>st.classList.toggle('lit',+st.dataset.v<=selectedRating));});
+});
+function addReview(){
+  const name=document.getElementById('rev-name').value.trim();
+  const prod=document.getElementById('rev-product').value.trim();
+  const text=document.getElementById('rev-text').value.trim();
+  if(!name||!text||!selectedRating)return;
+  const starStr='★'.repeat(selectedRating)+'☆'.repeat(5-selectedRating);
+  const d=document.createElement('div');
+  d.className='review-card';
+  d.style.borderLeft='3px solid var(--red)';
+  d.innerHTML=`
+    <div class="review-top"><div><p class="rev-name">${name}</p><p class="rev-meta">ahora mismo</p></div><div class="rev-stars">${starStr}</div></div>
+    ${prod?`<p class="rev-product">${prod}</p>`:''}
+    <p class="rev-text">${text}</p>
+    <div class="rev-verified"><span class="v-dot"></span>Reseña nueva</div>`;
+  document.getElementById('review-list').prepend(d);
+  document.getElementById('rev-name').value='';
+  document.getElementById('rev-product').value='';
+  document.getElementById('rev-text').value='';
+  selectedRating=0;
+  stars.forEach(st=>st.classList.remove('lit'));
+  const msg=document.getElementById('rev-success');
+  msg.style.display='block';
+  setTimeout(()=>msg.style.display='none',3000);
+}
+
+// ── SUPPORT FORM ──
+function submitComplaint(){
+  const n=document.getElementById('complaint-name').value.trim();
+  const e=document.getElementById('complaint-email').value.trim();
+  const m=document.getElementById('complaint-msg').value.trim();
+  if(!n||!e||!m)return alert('Completa todos los campos');
+  document.getElementById('complaint-name').value='';
+  document.getElementById('complaint-email').value='';
+  document.getElementById('complaint-msg').value='';
+  const ok=document.getElementById('support-success');
+  ok.style.display='block';
+  setTimeout(()=>ok.style.display='none',4000);
+}
+
+// ── LIVE VISITOR COUNTER ──
+let liveBase=Math.floor(Math.random()*80)+100;
+let salesBase=Math.floor(Math.random()*20)+35;
+setInterval(()=>{
+  const delta=Math.floor(Math.random()*7)-3;
+  liveBase=Math.max(60,Math.min(280,liveBase+delta));
+  document.getElementById('live-count').textContent=liveBase.toLocaleString();
+},4200);
+setInterval(()=>{
+  if(Math.random()>.65){salesBase++;document.getElementById('sales-today').textContent=salesBase;}
+},18000);
+
+// ── PAGE VISITS COUNTER (simulated) ──
+let visits=18472+Math.floor(Math.random()*200);
+document.getElementById('page-visits').textContent=visits.toLocaleString();
+setInterval(()=>{
+  visits+=Math.floor(Math.random()*3);
+  document.getElementById('page-visits').textContent=visits.toLocaleString();
+},9000);
+
+// ── HERO VISITOR COUNTER ──
+document.getElementById('h-visitors').textContent=(2300+Math.floor(Math.random()*400)).toLocaleString();
+
+// ── SEASON SLIDERS ──
+const sliderLabels = {
+  summer: ['RUNNING · PISTA · OUTDOOR','TRAIL · VELOCIDAD · ASFALTO','ATLETISMO · MARATÓN · SOL','OUTDOOR · NATURALEZA · ALTURA'],
+  winter: ['BASKETBALL · TRAINING · INDOOR','CANCHA · POTENCIA · SALTO','GIMNASIO · FUERZA · INDOOR','LIFESTYLE · CIUDAD · FRÍO']
+};
+
+const sliderState = {
+  summer: { current: 0, total: 4, timer: null },
+  winter: { current: 0, total: 4, timer: null }
+};
+
+function getSlides(id){ return document.querySelectorAll(`#slider-${id} .season-slide`); }
+function getDots(id){ return document.querySelectorAll(`#${id}-dots .s-dot`); }
+
+function seasonGo(id, idx){
+  const state = sliderState[id];
+  const slides = getSlides(id);
+  const dots = getDots(id);
+  // out
+  slides[state.current].classList.remove('active');
+  dots[state.current].classList.remove('active');
+  // in
+  state.current = (idx + state.total) % state.total;
+  slides[state.current].classList.add('active');
+  dots[state.current].classList.add('active');
+  // counter & label
+  const num = String(state.current+1).padStart(2,'0');
+  const counterEl = document.getElementById(`${id}-current`);
+  const labelEl = document.getElementById(`${id}-label`);
+  if(counterEl) counterEl.textContent = num;
+  if(labelEl){ labelEl.style.opacity='0'; setTimeout(()=>{labelEl.textContent=sliderLabels[id][state.current];labelEl.style.opacity='1';},200); }
+  // restart progress bar
+  startProgress(id);
+}
+
+function seasonSlide(id, dir){
+  seasonGo(id, sliderState[id].current + dir);
+}
+
+function startProgress(id){
+  const bar = document.getElementById(`${id}-progress`);
+  if(!bar) return;
+  bar.style.transition = 'none';
+  bar.style.width = '0%';
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      bar.style.transition = 'width 5s linear';
+      bar.style.width = '100%';
+    });
+  });
+  clearInterval(sliderState[id].timer);
+  sliderState[id].timer = setInterval(()=>seasonSlide(id, 1), 5000);
+}
+
+// Init both sliders
+['summer','winter'].forEach(id=>{
+  const labelEl = document.getElementById(`${id}-label`);
+  if(labelEl){ labelEl.style.transition='opacity .3s'; }
+  startProgress(id);
+});
+
+// Pause on hover
+['summer','winter'].forEach(id=>{
+  const block = document.getElementById(`slider-${id}`);
+  if(!block) return;
+  block.addEventListener('mouseenter',()=>{
+    clearInterval(sliderState[id].timer);
+    const bar = document.getElementById(`${id}-progress`);
+    if(bar){ const w = getComputedStyle(bar).width; bar.style.transition='none'; bar.style.width=w; }
+  });
+  block.addEventListener('mouseleave',()=> startProgress(id));
+});
+
+// ── INIT ──
+updateCartUI();
+</script>
+</body>
+</html>
